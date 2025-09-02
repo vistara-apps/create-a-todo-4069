@@ -1,7 +1,7 @@
 import React from 'react'
 import TodoItem from './TodoItem'
 
-const TodoList = ({ todos, onToggleTodo, onDeleteTodo }) => {
+const TodoList = ({ todos, onToggleTodo, onDeleteTodo, onUpdateTodo, categories, priorityLevels }) => {
   if (todos.length === 0) {
     return (
       <div className="text-center py-12 animate-fade-in">
@@ -19,7 +19,10 @@ const TodoList = ({ todos, onToggleTodo, onDeleteTodo }) => {
           todo={todo}
           onToggle={() => onToggleTodo(todo.id)}
           onDelete={() => onDeleteTodo(todo.id)}
+          onUpdate={onUpdateTodo}
           style={{ animationDelay: `${index * 0.1}s` }}
+          categories={categories}
+          priorityLevels={priorityLevels}
         />
       ))}
     </div>
@@ -27,3 +30,4 @@ const TodoList = ({ todos, onToggleTodo, onDeleteTodo }) => {
 }
 
 export default TodoList
+
